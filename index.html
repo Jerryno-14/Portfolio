@@ -28,14 +28,14 @@
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: "Barlow", system-ui, sans-serif;
+    font-family: "Barlow", system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
     font-size: 17px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
   a { color: var(--blue); text-underline-offset: 3px; }
   a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-  h1, h2, h3 { font-family: "Barlow Semi Condensed", "Barlow", sans-serif; margin: 0; line-height: 1.1; letter-spacing: -0.01em; }
+  h1, h2, h3 { font-family: "Barlow Semi Condensed", "Barlow", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; margin: 0; line-height: 1.1; letter-spacing: -0.01em; }
   p { margin: 0 0 1em; max-width: 64ch; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 var(--gutter); }
 
@@ -44,6 +44,11 @@
   .top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
   .top .brand { display: inline-flex; align-items: center; gap: 10px; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 700; font-size: 20px; color: var(--ink); text-decoration: none; }
   .top nav { display: flex; gap: 22px; }
+  .top nav { align-items: center; }
+  .lang { font: inherit; font-weight: 600; font-size: 15px; color: var(--ink); background: transparent; border: 1.5px solid var(--ink); padding: 2px 12px; cursor: pointer; line-height: 1.5; }
+  .lang:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+  html[lang="zh-CN"] .hero h1 { letter-spacing: 0; }
+  html[lang="zh-CN"] p, html[lang="zh-CN"] li { line-height: 1.75; }
   .top nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
   .top nav a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 6px; }
 
@@ -164,9 +169,10 @@
   <div class="wrap">
     <a class="brand" href="#top"><img src="images/mascot.svg" alt="" width="40" height="40">Jerry Qiu</a>
     <nav aria-label="Primary">
-      <a href="#projects">Projects</a>
-      <a href="#more">Other work</a>
-      <a href="#contact">Contact</a>
+      <a href="#projects" data-zh="项目">Projects</a>
+      <a href="#more" data-zh="其他经历">Other work</a>
+      <a href="#contact" data-zh="联系方式">Contact</a>
+      <button class="lang" type="button" id="lang-toggle" aria-label="切换到中文 / Switch to Chinese">中文</button>
     </nav>
   </div>
 </header>
@@ -181,28 +187,28 @@
       <path class="arrow" d="M0 16 L12 11 L12 21 Z"/>
       <path class="arrow" d="M760 16 L748 11 L748 21 Z"/>
     </svg>
-    <p class="lede">First-year Mechanical Engineering student at the University of Waterloo. I design in SolidWorks, machine parts by hand, and like seeing a drawing turn into something that fits.</p>
+    <p class="lede" data-zh="滑铁卢大学机械工程专业大一学生。我用 SolidWorks 做设计，也动手加工零件，喜欢看着一张图纸变成严丝合缝的实物。">First-year Mechanical Engineering student at the University of Waterloo. I design in SolidWorks, machine parts by hand, and like seeing a drawing turn into something that fits.</p>
     <div class="actions">
-      <a class="btn primary" href="#projects">See projects</a>
+      <a class="btn primary" href="#projects" data-zh="查看项目">See projects</a>
     </div>
   </div>
 
   <section aria-labelledby="skills-h">
     <div class="wrap">
-      <h2 id="skills-h">What I work with</h2>
+      <h2 id="skills-h" data-zh="我的技能">What I work with</h2>
       <dl class="skills">
-        <div><dt>CAD and drawings</dt><dd>SolidWorks (parts, assemblies, drawings), AutoCAD, reading engineering drawings</dd></div>
-        <div><dt>Machining</dt><dd>Mill, lathe, and drill press; parts held to ±0.1 mm</dd></div>
-        <div><dt>Data</dt><dd>Excel for collecting, cleaning, and organizing large records</dd></div>
-        <div><dt>Safety</dt><dd>WHMIS certified (University of Waterloo)</dd></div>
-        <div><dt>Languages</dt><dd>English, Chinese</dd></div>
+        <div data-zh="&lt;dt&gt;三维建模与工程图（CAD）&lt;/dt&gt;&lt;dd&gt;SolidWorks（零件、装配体、工程图）、AutoCAD、读懂工程图纸&lt;/dd&gt;"><dt>CAD and drawings</dt><dd>SolidWorks (parts, assemblies, drawings), AutoCAD, reading engineering drawings</dd></div>
+        <div data-zh="&lt;dt&gt;机械加工（Machining）&lt;/dt&gt;&lt;dd&gt;铣床、车床和钻床；零件精度控制在 ±0.1 mm&lt;/dd&gt;"><dt>Machining</dt><dd>Mill, lathe, and drill press; parts held to ±0.1 mm</dd></div>
+        <div data-zh="&lt;dt&gt;数据&lt;/dt&gt;&lt;dd&gt;用 Excel 收集、清洗和整理大量记录&lt;/dd&gt;"><dt>Data</dt><dd>Excel for collecting, cleaning, and organizing large records</dd></div>
+        <div data-zh="&lt;dt&gt;安全&lt;/dt&gt;&lt;dd&gt;WHMIS 认证（滑铁卢大学）&lt;/dd&gt;"><dt>Safety</dt><dd>WHMIS certified (University of Waterloo)</dd></div>
+        <div data-zh="&lt;dt&gt;语言&lt;/dt&gt;&lt;dd&gt;英语、中文&lt;/dd&gt;"><dt>Languages</dt><dd>English, Chinese</dd></div>
       </dl>
     </div>
   </section>
 
   <section id="projects" aria-labelledby="projects-h">
     <div class="wrap">
-      <h2 id="projects-h">Projects</h2>
+      <h2 id="projects-h" data-zh="项目">Projects</h2>
 
       <!-- Project 1 -->
       <article class="sheet feature">
@@ -213,44 +219,44 @@
                 <div class="ph">Add a SolidWorks render of the reducer<br>images/reducer-housing.png</div>
                 <img src="images/reducer-housing.png" alt="SolidWorks render of the complete single-stage gear reducer: dark housing with two gear shafts, gears, bolts, an inspection window plate and a drain plug" onerror="this.remove()">
               </div>
-              <figcaption>Fig. 1: Complete single-stage gear reducer assembly.</figcaption>
+              <figcaption data-zh="图 1：完整的单级齿轮减速器装配体。">Fig. 1: Complete single-stage gear reducer assembly.</figcaption>
             </figure>
             <div class="thumbs">
               <figure>
                 <div class="plate" style="--ar: 863 / 680">
                   <img src="images/reducer-closed.jpg" alt="SolidWorks render of the closed gear reducer seen from the front, with the inspection window plate and a round cap on top" loading="lazy">
                 </div>
-                <figcaption>Fig. 2: Closed housing.</figcaption>
+                <figcaption data-zh="图 2：闭合状态的箱体。">Fig. 2: Closed housing.</figcaption>
               </figure>
               <figure>
                 <div class="plate" style="--ar: 863 / 680">
                   <img src="images/reducer-transparent.jpg" alt="Transparent wireframe view of the gear reducer showing the internal parts through the housing" loading="lazy">
                 </div>
-                <figcaption>Fig. 3: Transparent view of the internal parts.</figcaption>
+                <figcaption data-zh="图 3：透视图，可看到内部零件。">Fig. 3: Transparent view of the internal parts.</figcaption>
               </figure>
               <figure>
                 <div class="plate" style="--ar: 863 / 680">
                   <img src="images/reducer-section.jpg" alt="Section view of the gear reducer showing the pinion meshing with the large gear inside the housing" loading="lazy">
                 </div>
-                <figcaption>Fig. 4: Section view, pinion and gear.</figcaption>
+                <figcaption data-zh="图 4：剖视图，小齿轮与大齿轮。">Fig. 4: Section view, pinion and gear.</figcaption>
               </figure>
             </div>
           </div>
           <div class="sheet-text">
-            <h3>Single-stage gear reducer</h3>
-            <p>A self-directed project: a complete single-stage gear reducer modeled in SolidWorks. I started with the housing, as a separate base and cover (195 × 137 × 97 mm), then built it up into a full assembly with the shafts, gears, end covers, bolts, inspection window plate, and drain plug.</p>
+            <h3 data-zh="单级齿轮减速器（Gear Reducer）">Single-stage gear reducer</h3>
+            <p data-zh="这是一个自主项目：用 SolidWorks 完整建模的单级齿轮减速器。我先做箱体，分成底座和箱盖（195 × 137 × 97 mm），再逐步做成完整装配体，包括轴、齿轮、端盖、螺栓、观察窗盖板和排油塞。">A self-directed project: a complete single-stage gear reducer modeled in SolidWorks. I started with the housing, as a separate base and cover (195 × 137 × 97 mm), then built it up into a full assembly with the shafts, gears, end covers, bolts, inspection window plate, and drain plug.</p>
             <ul>
-              <li>Built the housing with 38 solid features in total (20 in the base, 18 in the cover).</li>
-              <li>Designed the cover inside the assembly, referencing the base's sketches, so the mating flanges and the four M8 bolt holes line up between the two parts. I checked the fit with mates in the assembly.</li>
-              <li>Added 6 mm stiffening ribs (mirrored to the other side), an M18 threaded drain port in the base, and four M3 holes in the cover for an inspection window plate.</li>
-              <li>In progress: I am now running a finite element analysis (FEA) on the reducer. I will add the setup and results here when it is done.</li>
+              <li data-zh="箱体共建立了 38 个实体特征（底座 20 个，箱盖 18 个）。">Built the housing with 38 solid features in total (20 in the base, 18 in the cover).</li>
+              <li data-zh="箱盖是在装配体环境中参考底座的草图设计的，因此两个零件的配合法兰和四个 M8 螺栓孔能够对齐。我在装配体里用配合（mates）检查了装配情况。">Designed the cover inside the assembly, referencing the base's sketches, so the mating flanges and the four M8 bolt holes line up between the two parts. I checked the fit with mates in the assembly.</li>
+              <li data-zh="添加了 6 mm 加强筋（镜像到另一侧）、底座上的 M18 螺纹排油口，以及箱盖上用于安装观察窗盖板的四个 M3 孔。">Added 6 mm stiffening ribs (mirrored to the other side), an M18 threaded drain port in the base, and four M3 holes in the cover for an inspection window plate.</li>
+              <li data-zh="进行中：我正在对减速器做有限元分析（FEA）。完成后会把设置和结果补充在这里。">In progress: I am now running a finite element analysis (FEA) on the reducer. I will add the setup and results here when it is done.</li>
             </ul>
           </div>
           <div class="tb">
-            <div><b>Date</b>Jul to Nov 2026</div>
-            <div><b>Tools</b>SolidWorks</div>
-            <div><b>Scope</b>Housing, shafts, gears, full assembly</div>
-            <div><b>Type</b>Self-directed project</div>
+            <div data-zh="&lt;b&gt;日期&lt;/b&gt;2026 年 7 月至 11 月"><b>Date</b>Jul to Nov 2026</div>
+            <div data-zh="&lt;b&gt;工具&lt;/b&gt;SolidWorks"><b>Tools</b>SolidWorks</div>
+            <div data-zh="&lt;b&gt;范围&lt;/b&gt;箱体、轴、齿轮、完整装配体"><b>Scope</b>Housing, shafts, gears, full assembly</div>
+            <div data-zh="&lt;b&gt;类型&lt;/b&gt;自主项目"><b>Type</b>Self-directed project</div>
           </div>
         </div>
       </article>
@@ -264,7 +270,7 @@
               <div class="plate fit" style="aspect-ratio: 880 / 1160; max-height: none">
                 <img src="images/truck-final.jpg" alt="Photo of the finished toy fire truck from above: a grey chassis on black printed feet with a wooden frame, a white water tank, a syringe, tubing, a motor with a crank, a power supply and red and black wires" loading="lazy">
               </div>
-              <figcaption>Fig. 5: The finished toy fire truck.</figcaption>
+              <figcaption data-zh="图 5：完成后的玩具消防车。">Fig. 5: The finished toy fire truck.</figcaption>
             </figure>
             <figure>
               <div class="plate fit" style="aspect-ratio: 1600 / 1035; max-height: none; background: #161616">
@@ -272,25 +278,25 @@
                   <img src="images/syringe-pump.jpg" alt="Top-down photo of the syringe pump prototype with every part labeled: 12 V DC motor, crank disk, connecting rod, syringe holder, one-way valve, T-junction, nozzle, temporary water tank, PWM controller, switch, inline fuse and 12 V power supply" loading="lazy">
                 </a>
               </div>
-              <figcaption>Fig. 6: The spray pump prototype with its parts labeled. Click the photo to enlarge.</figcaption>
+              <figcaption data-zh="图 6：带零件标注的喷水泵原型。点击图片可放大。">Fig. 6: The spray pump prototype with its parts labeled. Click the photo to enlarge.</figcaption>
             </figure>
             </div>
           </div>
           <div class="sheet-text">
-            <h3>Crank-driven water spray pump for a toy fire truck</h3>
-            <p>The first design, a hand-pumped syringe, was too hard for children to operate, so the final design uses a motor instead. A geared DC motor turns a crank disk, and a connecting rod (slider-crank, like an engine piston) moves the syringe plunger back and forth.</p>
+            <h3 data-zh="玩具消防车的曲柄驱动喷水泵">Crank-driven water spray pump for a toy fire truck</h3>
+            <p data-zh="最初的设计是手动推拉注射器，孩子很难操作，所以最终方案改用电机。减速直流电机带动曲柄盘，连杆（曲柄滑块机构，原理类似发动机活塞）推动注射器活塞来回运动。">The first design, a hand-pumped syringe, was too hard for children to operate, so the final design uses a motor instead. A geared DC motor turns a crank disk, and a connecting rod (slider-crank, like an engine piston) moves the syringe plunger back and forth.</p>
             <ul>
-              <li>A 12 V, 30 rpm motor with a 10 mm crank radius gives a 20 mm stroke, about 8 mL per stroke, and one jet roughly every 2 s.</li>
-              <li>The crank disk, connecting rod, syringe holder and nozzle are 3D printed in PETG. Two check valves and a T-junction connect the 30 mL syringe to the water tank and to a 1 mm roof nozzle that angles 20° to 45° upward.</li>
-              <li>A PWM controller sets the spray rate through a fuse and a switch, with no code. A Bluetooth or relay control was considered and rejected as over-complicated. The crank idea comes from US patent 4,706,848.</li>
-              <li>Test at a 45° nozzle angle, two trials of five strokes each from rest: the first jet reached about 20 cm, the range rose to about 70 cm by the fourth stroke, and it then held at 70 to 73 cm. The short first strokes are attributed to air in the syringe and tubing, which takes about 24 mL (three strokes) to fill. The measured range works out to an exit speed of about 2.6 m/s.</li>
+              <li data-zh="12 V、30 rpm 的电机配 10 mm 曲柄半径，行程为 20 mm，每个冲程约 8 mL，大约每 2 秒喷射一次。">A 12 V, 30 rpm motor with a 10 mm crank radius gives a 20 mm stroke, about 8 mL per stroke, and one jet roughly every 2 s.</li>
+              <li data-zh="曲柄盘、连杆、注射器支架和喷嘴都用 PETG 3D 打印。两个单向阀和一个三通接头把 30 mL 的注射器连接到水箱，以及车顶上一个 1 mm 的喷嘴，喷嘴向上的角度为 20° 到 45°。">The crank disk, connecting rod, syringe holder and nozzle are 3D printed in PETG. Two check valves and a T-junction connect the 30 mL syringe to the water tank and to a 1 mm roof nozzle that angles 20° to 45° upward.</li>
+              <li data-zh="PWM 调速器通过保险丝和开关调节喷水速度，不需要写代码。曾考虑蓝牙或继电器控制，但因为过于复杂而放弃。曲柄的思路来自美国专利 4,706,848。">A PWM controller sets the spray rate through a fuse and a switch, with no code. A Bluetooth or relay control was considered and rejected as over-complicated. The crank idea comes from US patent 4,706,848.</li>
+              <li data-zh="在 45° 喷嘴角度下测试，两组、每组五次冲程，从静止开始：第一次喷射约 20 cm，到第四次冲程射程升到约 70 cm，之后稳定在 70 到 73 cm。最初几次射程偏短，归因于注射器和软管里有空气，大约需要 24 mL（三次冲程）才能充满。根据测得的射程反算，出口速度约为 2.6 m/s。">Test at a 45° nozzle angle, two trials of five strokes each from rest: the first jet reached about 20 cm, the range rose to about 70 cm by the fourth stroke, and it then held at 70 to 73 cm. The short first strokes are attributed to air in the syringe and tubing, which takes about 24 mL (three strokes) to fill. The measured range works out to an exit speed of about 2.6 m/s.</li>
             </ul>
           </div>
           <div class="tb">
-            <div><b>Type</b>Prototype</div>
-            <div><b>Drive</b>12 V, 30 rpm motor, slider-crank</div>
-            <div><b>Parts</b>PETG 3D prints</div>
-            <div><b>Range</b>About 70 cm at 45°</div>
+            <div data-zh="&lt;b&gt;类型&lt;/b&gt;原型"><b>Type</b>Prototype</div>
+            <div data-zh="&lt;b&gt;驱动&lt;/b&gt;12 V、30 rpm 电机，曲柄滑块"><b>Drive</b>12 V, 30 rpm motor, slider-crank</div>
+            <div data-zh="&lt;b&gt;零件&lt;/b&gt;PETG 3D 打印件"><b>Parts</b>PETG 3D prints</div>
+            <div data-zh="&lt;b&gt;射程&lt;/b&gt;45° 时约 70 cm"><b>Range</b>About 70 cm at 45°</div>
           </div>
         </div>
       </article>
@@ -303,36 +309,36 @@
               <div class="plate fit paper" style="aspect-ratio: 1292 / 717; max-height: none">
                 <img src="images/f1-spectrogram.png" alt="Spectrogram of a 10 second clip of F1 onboard audio, frequency from 0 to 2000 Hz against time, showing bright harmonic lines that rise and fall with engine speed" loading="lazy">
               </div>
-              <figcaption>Fig. 7: Spectrogram of a 10 s onboard clip. The bright lines are the engine harmonics; their pitch steps down at gear shifts.</figcaption>
+              <figcaption data-zh="图 7：10 秒车载录音片段的频谱图。亮线是发动机的谐波，换挡时音高会台阶式下降。">Fig. 7: Spectrogram of a 10 s onboard clip. The bright lines are the engine harmonics; their pitch steps down at gear shifts.</figcaption>
             </figure>
             <figure style="border-top: 1px solid var(--line)">
               <div class="plate fit paper" style="aspect-ratio: 1521 / 717; max-height: none">
                 <img src="images/f1-overlay.png" alt="The same spectrogram from 0 to 1000 Hz with the estimated line spacing d in cyan and 6 times d in green following the main harmonic line" loading="lazy">
               </div>
-              <figcaption>Fig. 8: The estimate overlaid on the spectrogram. Cyan is the estimated line spacing d, green is 6 × d (the V6 firing line).</figcaption>
+              <figcaption data-zh="图 8：估计结果叠加在频谱图上。青色是估计的谱线间距 d，绿色是 6 × d（V6 点火线）。">Fig. 8: The estimate overlaid on the spectrogram. Cyan is the estimated line spacing d, green is 6 × d (the V6 firing line).</figcaption>
             </figure>
             <figure style="border-top: 1px solid var(--line)">
               <div class="plate fit paper" style="aspect-ratio: 1534 / 586; max-height: none">
                 <img src="images/f1-rpm-shifts.png" alt="Plot of estimated engine speed in RPM against time over a 10 second clip, with three dashed red lines marking detected drops in RPM" loading="lazy">
               </div>
-              <figcaption>Fig. 9: Estimated engine speed. Red lines mark RPM drops flagged as possible gear shifts.</figcaption>
+              <figcaption data-zh="图 9：估计出的发动机转速。红线标出被判定为可能换挡的转速下降。">Fig. 9: Estimated engine speed. Red lines mark RPM drops flagged as possible gear shifts.</figcaption>
             </figure>
           </div>
           <div class="sheet-text">
-            <h3>Engine RPM from F1 onboard audio</h3>
-            <p>A Python project that estimates engine speed from the sound of an F1 onboard recording. A V6 fires three times per revolution, so the main frequency is RPM / 20 and the spectrogram shows harmonic lines at multiples of it.</p>
+            <h3 data-zh="用 F1 车载音频估算发动机转速">Engine RPM from F1 onboard audio</h3>
+            <p data-zh="这是一个 Python 项目，通过 F1 车载录音的声音估算发动机转速。V6 发动机每转一圈点火三次，所以主频率是 RPM / 20，频谱图上会在它的整数倍处出现谐波线。">A Python project that estimates engine speed from the sound of an F1 onboard recording. A V6 fires three times per revolution, so the main frequency is RPM / 20 and the spectrogram shows harmonic lines at multiples of it.</p>
             <ul>
-              <li>Scores candidate line spacings in the spectrogram to pick the engine speed, then removes outliers with a median filter.</li>
-              <li>Flags sudden RPM drops as possible gear shifts.</li>
-              <li>Includes a synthetic engine sound with a known RPM curve for checking the method.</li>
-              <li>In progress: the real-audio result has not yet been checked against a known answer. <a href="https://github.com/Jerryno-14/F1-audio" target="_blank" rel="noopener">Code on GitHub</a>.</li>
+              <li data-zh="在频谱图中给候选的谱线间距打分来确定发动机转速，再用中值滤波去除异常点。">Scores candidate line spacings in the spectrogram to pick the engine speed, then removes outliers with a median filter.</li>
+              <li data-zh="把转速的突然下降标记为可能的换挡。">Flags sudden RPM drops as possible gear shifts.</li>
+              <li data-zh="附带一段转速曲线已知的合成发动机声音，用来检验方法。">Includes a synthetic engine sound with a known RPM curve for checking the method.</li>
+              <li data-zh="进行中：真实音频的结果还没有和已知答案对照过。&lt;a href=&quot;https://github.com/Jerryno-14/F1-audio&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;GitHub 上的代码&lt;/a&gt;。">In progress: the real-audio result has not yet been checked against a known answer. <a href="https://github.com/Jerryno-14/F1-audio" target="_blank" rel="noopener">Code on GitHub</a>.</li>
             </ul>
           </div>
           <div class="tb">
-            <div><b>Type</b>Self-directed, in progress</div>
-            <div><b>Date</b>Nov 2026</div>
-            <div><b>Language</b>Python</div>
-            <div><b>Libraries</b>NumPy, SciPy, Matplotlib</div>
+            <div data-zh="&lt;b&gt;类型&lt;/b&gt;自主项目，进行中"><b>Type</b>Self-directed, in progress</div>
+            <div data-zh="&lt;b&gt;日期&lt;/b&gt;2026 年 11 月"><b>Date</b>Nov 2026</div>
+            <div data-zh="&lt;b&gt;语言&lt;/b&gt;Python"><b>Language</b>Python</div>
+            <div data-zh="&lt;b&gt;库&lt;/b&gt;NumPy、SciPy、Matplotlib"><b>Libraries</b>NumPy, SciPy, Matplotlib</div>
           </div>
         </div>
       </article>
@@ -346,22 +352,22 @@
                 <div class="ph">Add a photo of the finished keychain<br>images/keychain.jpg</div>
                 <img src="images/keychain.jpg" alt="The finished keychain: a metal body with a purple plastic part at one end and a split ring at the other" onerror="this.remove()">
               </div>
-              <figcaption>Fig. 10: Machined keychain.</figcaption>
+              <figcaption data-zh="图 10：机加工钥匙扣。">Fig. 10: Machined keychain.</figcaption>
             </figure>
           </div>
           <div class="sheet-text">
-            <h3>Machined keychain</h3>
-            <p>I made this keychain in the machine shop, working from an engineering drawing through seven machining operations on four shop tools.</p>
+            <h3 data-zh="机加工钥匙扣">Machined keychain</h3>
+            <p data-zh="我在机加工车间制作了这个钥匙扣，按照工程图纸，在四种车间设备上完成了七道加工工序。">I made this keychain in the machine shop, working from an engineering drawing through seven machining operations on four shop tools.</p>
             <ul>
-              <li>Made from aluminum alloy and plastic.</li>
-              <li>Used a mill, a lathe, a band saw, and a drill press. The finished part met the ±0.1 mm tolerance on the drawing.</li>
+              <li data-zh="材料为铝合金和塑料。">Made from aluminum alloy and plastic.</li>
+              <li data-zh="使用了铣床、车床、带锯和钻床。成品满足图纸上 ±0.1 mm 的公差。">Used a mill, a lathe, a band saw, and a drill press. The finished part met the ±0.1 mm tolerance on the drawing.</li>
             </ul>
           </div>
           <div class="tb">
-            <div><b>Date</b>Sep 2026</div>
-            <div><b>Tools</b>Mill, lathe, band saw, drill press</div>
-            <div><b>Tolerance</b>±0.1 mm</div>
-            <div><b>Operations</b>7</div>
+            <div data-zh="&lt;b&gt;日期&lt;/b&gt;2026 年 9 月"><b>Date</b>Sep 2026</div>
+            <div data-zh="&lt;b&gt;工具&lt;/b&gt;铣床、车床、带锯、钻床"><b>Tools</b>Mill, lathe, band saw, drill press</div>
+            <div data-zh="&lt;b&gt;公差&lt;/b&gt;±0.1 mm"><b>Tolerance</b>±0.1 mm</div>
+            <div data-zh="&lt;b&gt;工序&lt;/b&gt;7 道"><b>Operations</b>7</div>
           </div>
         </div>
       </article>
@@ -375,25 +381,25 @@
                 <div class="ph">Add a picture of the transport box<br>images/turtle-box.png</div>
                 <img src="images/turtle-box.png" alt="Patent drawing of the sea turtle transport box with its side panels folded down to form ramps" onerror="this.remove()">
               </div>
-              <figcaption>Fig. 11: Side panels folded down to form ramps (patent drawing, CN 210761864 U).</figcaption>
+              <figcaption data-zh="图 11：侧板放下形成坡道（专利附图，CN 210761864 U）。">Fig. 11: Side panels folded down to form ramps (patent drawing, CN 210761864 U).</figcaption>
             </figure>
           </div>
           <div class="sheet-text">
-            <h3>Sea turtle transport box</h3>
-            <p>I am a co-inventor of a transport box for rescued sea turtles. Lifting a heavy turtle into an ordinary plastic crate can break its flippers, and carrying it on a deck leaves its skin dry, so we designed a box that avoids both. The design went through three versions.</p>
+            <h3 data-zh="海龟运输箱">Sea turtle transport box</h3>
+            <p data-zh="我是一款救助海龟运输箱的共同发明人。把沉重的海龟抬进普通塑料筐可能会弄断它的鳍肢，放在甲板上搬运又会让皮肤变干，所以我们设计了一个能避免这两个问题的箱子。设计一共经历了三个版本。">I am a co-inventor of a transport box for rescued sea turtles. Lifting a heavy turtle into an ordinary plastic crate can break its flippers, and carrying it on a deck leaves its skin dry, so we designed a box that avoids both. The design went through three versions.</p>
             <ul>
-              <li>My part: I worked on the design and on assembling the physical box.</li>
-              <li>All four side walls are hinged to the base and fold down into ramps, so a turtle can crawl in or out without being lifted. Folded up, the walls latch shut.</li>
-              <li>A high-density sponge covered with a nylon mesh layer keeps the inside wet, and a flexible drain hose with a holder lets the water out at the destination.</li>
-              <li>Notches in the base and lugs on the wall tops let several boxes stack, and grid-shaped ribs on the walls and floor add strength without adding much weight.</li>
-              <li>Granted in China as a utility model (CN 210761864 U, June 2020, patentee East China Normal University) and as an invention patent (ZL 2019 1 0687267.5, August 2024).</li>
+              <li data-zh="我的工作：参与设计，并负责实体箱子的组装。">My part: I worked on the design and on assembling the physical box.</li>
+              <li data-zh="四面侧壁都与底座铰接，可以向下放平成坡道，海龟可以自己爬进爬出，不用抬起。折起来时，侧壁会锁紧。">All four side walls are hinged to the base and fold down into ramps, so a turtle can crawl in or out without being lifted. Folded up, the walls latch shut.</li>
+              <li data-zh="高密度海绵外包一层尼龙网，保持箱内湿润；带固定座的柔性排水软管可以在目的地把水排出。">A high-density sponge covered with a nylon mesh layer keeps the inside wet, and a flexible drain hose with a holder lets the water out at the destination.</li>
+              <li data-zh="底座上的凹槽和侧壁顶部的凸耳让多个箱子可以堆叠，侧壁和底板上的网格状加强筋在不增加太多重量的情况下提高了强度。">Notches in the base and lugs on the wall tops let several boxes stack, and grid-shaped ribs on the walls and floor add strength without adding much weight.</li>
+              <li data-zh="在中国获得实用新型专利（CN 210761864 U，2020 年 6 月，专利权人为华东师范大学）和发明专利（ZL 2019 1 0687267.5，2024 年 8 月）。">Granted in China as a utility model (CN 210761864 U, June 2020, patentee East China Normal University) and as an invention patent (ZL 2019 1 0687267.5, August 2024).</li>
             </ul>
           </div>
           <div class="tb">
-            <div><b>Role</b>Co-inventor</div>
-            <div><b>Iterations</b>3 versions</div>
-            <div><b>Outcome</b>Chinese utility model and invention patent</div>
-            <div><b>Filed</b>July 2019</div>
+            <div data-zh="&lt;b&gt;角色&lt;/b&gt;共同发明人"><b>Role</b>Co-inventor</div>
+            <div data-zh="&lt;b&gt;迭代&lt;/b&gt;3 个版本"><b>Iterations</b>3 versions</div>
+            <div data-zh="&lt;b&gt;成果&lt;/b&gt;中国实用新型专利和发明专利"><b>Outcome</b>Chinese utility model and invention patent</div>
+            <div data-zh="&lt;b&gt;申请时间&lt;/b&gt;2019 年 7 月"><b>Filed</b>July 2019</div>
           </div>
         </div>
       </article>
@@ -402,17 +408,17 @@
 
   <section id="more" aria-labelledby="more-h">
     <div class="wrap">
-      <h2 id="more-h">Other work</h2>
+      <h2 id="more-h" data-zh="其他经历">Other work</h2>
       <div class="split">
         <div class="note">
-          <h3>Sea turtle rescue data project</h3>
-          <p class="when">Jan 2023 to Jun 2024, member</p>
-          <p>Collected more than 1,200 rescue records from several online sources, put them into one Excel workbook, and cleaned them so they could be compared and analyzed.</p>
+          <h3 data-zh="海龟救助数据项目">Sea turtle rescue data project</h3>
+          <p class="when" data-zh="2023 年 1 月至 2024 年 6 月，成员">Jan 2023 to Jun 2024, member</p>
+          <p data-zh="从多个网络来源收集了 1,200 多条救助记录，汇总到一个 Excel 工作簿中，并加以清洗，以便比较和分析。">Collected more than 1,200 rescue records from several online sources, put them into one Excel workbook, and cleaned them so they could be compared and analyzed.</p>
         </div>
         <div class="note">
-          <h3>Team leadership</h3>
-          <p class="when">Basketball team and high school hockey club</p>
-          <p>On the basketball team, I gathered feedback from all 12 players, turned it into two or three action items, and led them. As leader of the hockey club (Sep 2025 to Jun 2026), I recruited more than 50 new members and kept nearly all of them by splitting practice into skill-based groups.</p>
+          <h3 data-zh="团队领导力">Team leadership</h3>
+          <p class="when" data-zh="篮球队和高中冰球社">Basketball team and high school hockey club</p>
+          <p data-zh="在篮球队里，我收集了全部 12 名队员的反馈，整理成两三条行动项并带领大家落实。作为冰球社社长（2025 年 9 月至 2026 年 6 月），我招募了 50 多名新成员，并通过按水平分组训练，几乎全部留住了他们。">On the basketball team, I gathered feedback from all 12 players, turned it into two or three action items, and led them. As leader of the hockey club (Sep 2025 to Jun 2026), I recruited more than 50 new members and kept nearly all of them by splitting practice into skill-based groups.</p>
         </div>
       </div>
     </div>
@@ -421,18 +427,46 @@
 
 <footer id="contact">
   <div class="wrap">
-    <h2>Contact</h2>
-    <p>I am looking for co-op and internship opportunities in mechanical design and manufacturing.</p>
+    <h2 data-zh="联系方式">Contact</h2>
+    <p data-zh="我正在寻找机械设计与制造方向的 co-op 和实习机会。">I am looking for co-op and internship opportunities in mechanical design and manufacturing.</p>
     <ul>
-      <li>Email: <a href="mailto:y229qiu@uwaterloo.ca">y229qiu@uwaterloo.ca</a></li>
+      <li data-zh="邮箱：&lt;a href=&quot;mailto:y229qiu@uwaterloo.ca&quot;&gt;y229qiu@uwaterloo.ca&lt;/a&gt;">Email: <a href="mailto:y229qiu@uwaterloo.ca">y229qiu@uwaterloo.ca</a></li>
       <!-- Add your links, then delete this comment:
       <li>GitHub: <a href="https://github.com/YOUR-USERNAME">github.com/YOUR-USERNAME</a></li>
       <li>LinkedIn: <a href="https://www.linkedin.com/in/YOUR-PROFILE">linkedin.com/in/YOUR-PROFILE</a></li>
       -->
     </ul>
-    <p class="small">University of Waterloo, Mechanical Engineering</p>
+    <p class="small" data-zh="滑铁卢大学，机械工程">University of Waterloo, Mechanical Engineering</p>
   </div>
 </footer>
+
+<script>
+(function () {
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-zh]'));
+  nodes.forEach(function (n) { n._en = n.innerHTML; });
+  var btn = document.getElementById('lang-toggle');
+  var TITLE = { en: document.title, zh: 'Jerry Qiu | 机械工程作品集' };
+  var current = 'en';
+  function apply(lang) {
+    current = lang;
+    nodes.forEach(function (n) { n.innerHTML = lang === 'zh' ? n.getAttribute('data-zh') : n._en; });
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.title = TITLE[lang];
+    btn.textContent = lang === 'zh' ? 'EN' : '中文';
+    btn.setAttribute('aria-label', lang === 'zh' ? 'Switch to English / 切换到英文' : '切换到中文 / Switch to Chinese');
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+  var start = 'en';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    if (q === 'zh' || q === 'en') start = q; else if (saved === 'zh') start = 'zh';
+  } catch (e) {}
+  if (start === 'zh') apply('zh');
+  btn.addEventListener('click', function () { apply(current === 'zh' ? 'en' : 'zh'); });
+})();
+</script>
 
 </body>
 </html>
